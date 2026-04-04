@@ -1,8 +1,12 @@
 # Practical Prompt Engineering Workshop
 
+![AI Bootcamp Open Graph preview](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
+
 Master the art of communicating with AI using industry-standard techniques.
 
 This workshop is a hands-on guide to prompt engineering, taking you from basic instructions to complex chaining and reasoning patterns.
+
+> Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
 
 ## 🌟 What You'll Learn
 

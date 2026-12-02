@@ -1,63 +1,112 @@
 # Practical Prompt Engineering Workshop
 
-![AI Bootcamp Open Graph preview](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
+## Objective
+By the end, you can write prompts that work inside a real app. You will split a prompt into clear parts and keep user data apart from your rules. You will get data back in a shape your code can trust. You will also chain prompts, route requests and cache a long prompt to cut its cost.
 
-Master the art of communicating with AI using industry-standard techniques.
+There are 14 short notebooks. Each one starts with a problem, then shows the fix.
 
-This workshop is a hands-on guide to prompt engineering, taking you from basic instructions to complex chaining and reasoning patterns.
+## Who it is for
+- Developers who call a model from code and need answers they can parse.
+- Technical product managers who write, review or test prompts for a feature.
+- Anyone who has typed into a chat box and wants the same skill in code.
 
-> Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
+Not for you if you have never run a Python cell, or if you want to train or fine-tune a model. This workshop only changes the words you send.
 
-## 🌟 What You'll Learn
+## Before you start
+- [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python 3.11 and every package for you.
+- `make` and `git`.
+- An Anthropic API key from the [Claude Console](https://console.anthropic.com/). To use another provider, see [Switch provider](#switch-provider).
+- Each notebook makes a few small calls. A run stops once it spends $1. Set `SPEND_CAP_USD` in `.env` to change that.
 
-Through 14 interactive Jupyter notebooks, you'll master:
+## Run it
+1. Clone the repo and set it up.
 
-1.  **Foundations**: Basics of Context, Task, and Format.
-2.  **Techniques**: Role prompting, Few-Shot learning, and Chain-of-Thought.
-3.  **Optimization**: Reducing hallucinations and formatting output.
-4.  **Advanced Flows**: Chaining prompts, routing, and iterative reflection.
+```bash
+git clone https://github.com/learnwithparam/practical-prompt-engineering-workshop.git
+cd practical-prompt-engineering-workshop
+make setup
+```
 
-## 📚 Notebook Guide
+Expect: `Created .env. Paste your ANTHROPIC_API_KEY into it.`, then `Ready. Next: make run`.
 
-| #  | Notebook | Focus | What You'll Build |
-|----|----------|-------|-------------------|
-| **01** | [Basic Prompting](01-basic-prompting.ipynb) | Context, Task, Format | A Napa Valley Trip Planner |
-| **02** | [Clear Instructions](02-clear-instructions.ipynb) | Specificity, Constraints | A Smart Calendar Assistant |
-| **03** | [Role Prompting](03-role-prompting.ipynb) | Personas, Tone | A Sarcastic Tech Support Bot |
-| **04** | [Separating Data](04-separating-data.ipynb) | Delimiters, Security | A Customer Feedback Analyzer |
-| **05** | [Formatting Output](05-formatting-output.ipynb) | JSON, Markdown, CSV | A Movie Recommender API |
-| **06** | [Chain of Thought](06-chain-of-thought.ipynb) | Reasoning, Steps | A Math & logic problem solver |
-| **07** | [Few-Shot Prompting](07-few-shot-prompting.ipynb) | Examples, Patterns | A Sentiment Classifier |
-| **08** | [Avoiding Hallucinations](08-avoiding-hallucinations.ipynb) | Fact-checking, "I don't know" | A Faithful Q&A Bot |
-| **09** | [Complex Prompts](09-complex-prompts.ipynb) | Modular Prompts, Rules | A Board Game Referee |
-| **10** | [Chaining Prompts](10-chaining-prompts.ipynb) | Pipelines, Workflows | An Interactive Story Generator |
-| **11** | [Complex Structured Output](11-complex-structured-output.ipynb) | Nested JSON, Thinking Blocks | A Green Bites Order Processor |
-| **12** | [Routing & Orchestration](12-routing-and-orchestration.ipynb) | Classification, Experts | A Luxury Hotel Assistant |
-| **13** | [Reflection & Refinement](13-reflection-and-iterative-refinement.ipynb) | Self-Critique, Writer/Editor | A Premium Restaurant Critic |
-| **14** | [Prompt Optimization](14-prompt-optimization.ipynb) | Metaprompting, Generation | A specialized Prompt Engineer AI |
+2. Open `.env` and paste your key after `ANTHROPIC_API_KEY=`.
 
-## 🚀 Quick Start
+Expect: the line reads `ANTHROPIC_API_KEY=sk-ant-...` with your own key. Git never sees this file.
 
-### Prerequisites
-- Python 3.10+
-- `uv` (will be installed automatically if using `make setup`)
-- API key for **Google Gemini** (Recommended, Free Tier available) or OpenAI/Anthropic.
+3. Run the offline check. It needs no key.
 
-### Fast Track (5 minutes)
+```bash
+make check
+```
 
-1.  **Get your API key**: [Google AI Studio](https://aistudio.google.com/apikey)
-2.  **Setup & Run**:
-    ```bash
-    make dev
-    ```
-3.  **Configure**: The first time you run it, it will create `.env`. **Edit `.env` and add your API Key**.
-4.  **Start Learning**: Open `01-basic-prompting.ipynb` at [http://localhost:8888](http://localhost:8888)
+Expect: `check: 0 problems`.
 
-## 🛠️ Tools Used
+4. Start JupyterLab.
 
-- **[LiteLLM](https://docs.litellm.ai/)**: A universal interface for calling any AI model (Gemini, GPT-4, Claude, etc.) using a standard format.
-- **JupyterLab**: Interactive coding environment.
+```bash
+make run
+```
 
-## 🤝 Contributing
+Expect: a link that starts with `http://localhost:8888/lab`. Open it in your browser.
 
-Found a typo or have a better example? Open an issue or submit a PR!
+5. Open `01-basic-prompting.ipynb` and run the cells from the top.
+
+Expect: the first cell prints `Ready to plan trips with:` and a model name. The next cell prints a trip plan. If the key is missing, it stops with `No key found. Run: cp env.example .env  then paste your key into it.`
+
+6. Optional: run it in Docker instead of step 4.
+
+```bash
+make up
+```
+
+Expect: `Running at http://localhost:8888`. Run `make down` to stop it.
+
+## The picture
+
+![The parts of a good prompt, sent through llm.chat, come back as text, data or cached tokens.](docs/images/prompt-parts.svg)
+
+Every lesson builds a prompt from a few parts. It sends the prompt with `llm.chat`. The reply holds plain text, or checked data when you pass a schema.
+
+```mermaid
+flowchart LR
+  Cell[Notebook cell] -- prompt, system, schema --> Chat[llm.chat in llm.py]
+  Env[.env with key and model] --> Chat
+  Chat -- LiteLLM --> Model[Claude or another provider]
+  Model --> Reply[Reply: text, data, cached_tokens]
+  Reply --> Cell
+```
+
+`llm.py` is the only file that talks to a model. It reads `.env`, picks the model, sends the request and counts the cost.
+
+## Lessons
+| # | Notebook | What you build |
+| --- | --- | --- |
+| 01 | [The Basics of Prompting](01-basic-prompting.ipynb) | A Napa Valley trip planner with context, task and format |
+| 02 | [Being Clear and Direct](02-clear-instructions.ipynb) | Short answers with no fluff, and a forced choice |
+| 03 | [Roles and Personas](03-role-prompting.ipynb) | A grumpy student, a logic expert and a strict math teacher |
+| 04 | [Separate Data from Instructions](04-separating-data.ipynb) | A safer email rewriter that keeps user text in tags |
+| 05 | [Formatting Output](05-formatting-output.ipynb) | Haikus in tags, then as checked data with `schema=` |
+| 06 | [Chain of Thought (Reasoning)](06-chain-of-thought.ipynb) | A riddle solver that shows its steps |
+| 07 | [Teaching by Example (Few-Shot)](07-few-shot-prompting.ipynb) | A parent bot and an email sorter taught by examples |
+| 08 | [Avoiding Hallucinations](08-avoiding-hallucinations.ipynb) | A question bot that says "I don't know" and quotes its proof |
+| 09 | [Building Complex Prompts](09-complex-prompts.ipynb) | TravelBot, a game referee, and a cached rule book |
+| 10 | [Building Workflows (Chaining)](10-chaining-prompts.ipynb) | A self-check step and a story editor pipeline |
+| 11 | [Complex Structured Output](11-complex-structured-output.ipynb) | A Green Bites order reader with nested schemas |
+| 12 | [Routing and Orchestration](12-routing-and-orchestration.ipynb) | A hotel assistant that routes guests to experts |
+| 13 | [Reflection and Iterative Refinement](13-reflection-and-iterative-refinement.ipynb) | A restaurant review that a writer drafts and an editor fixes |
+| 14 | [Prompt Optimization (Metaprompting)](14-prompt-optimization.ipynb) | A helper that rewrites lazy prompts into strong ones |
+
+## Switch provider
+The notebooks use Claude Haiku (`anthropic/claude-haiku-5-5`) by default. To use another model, set two lines in `.env`: the model id and that provider's key. For example:
+
+```bash
+LITELLM_MODEL=gemini/<model id>
+GEMINI_API_KEY=your-key
+```
+
+`env.example` lists more providers. Any model id that [LiteLLM](https://docs.litellm.ai/docs/providers) knows will work for the plain text lessons.
+
+Two lessons need more from the model. Chapters 5 and 11 pass `schema=`, so the model must support structured output. Chapter 9 marks a block with `cache_control`. Other providers cache in their own way, so `cached_tokens` may stay at 0 there.
+
+## Where to go next
+Take the free course built on these notebooks: [Prompt Engineering Crash Course](https://www.learnwithparam.com/classic/prompt-engineering-crash-course).

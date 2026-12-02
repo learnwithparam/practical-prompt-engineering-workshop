@@ -1,32 +1,23 @@
 # Practical Prompt Engineering Workshop
 
-Master the art of communicating with AI using industry-standard techniques.
+Teaching material: 14 notebooks on writing prompts for apps. A learner must be able to clone it and run it.
 
-**This is teaching material, not a product.** The bar is that a learner can clone it and run it.
-Optimise for a working first command and a clear error when something is missing, not for architecture.
+## Commands
+- `make setup`: create `.env` from `env.example` and install with uv.
+- `make run`: start JupyterLab on port 8888.
+- `make check`: offline gate. It must print `check: 0 problems`.
+- `make verify`: the paid proof. It runs every notebook on a real model. It needs a key.
+- `make up` and `make down`: the same JupyterLab in Docker.
 
-## Running it
-
-```bash
-make help
-make setup
-make install
-make dev
-make run
-```
-
-All targets: `help`, `setup`, `install`, `dev`, `run`, `build`, `up`, `down`, `logs`, `shell`, `restart`, `validate`, `test`, `clean` ....
-
-Python project (`pyproject.toml`). Use the repo's own virtualenv; never install into the system
-interpreter.
+## Layout
+- `01-...ipynb` to `14-...ipynb`: the lessons, in order.
+- `llm.py`: the only file that calls a model or names one. Copied from `curriculum/workshop-kit`. Do not edit it here.
+- `scripts/check.py`, `scripts/verify.py`, `.github/workflows/check.yml`: copied from the kit. Do not edit them here.
+- `docs/images/`: the README picture.
 
 ## Rules
-
-- **Never break the first-run path.** A learner hitting an error in step one abandons the workshop.
-  If you change setup, run it from a clean clone before calling it done.
-- **Explanations belong in the README and in notebook prose**, not in long code comments. The code is
-  the lesson; it should read as the clearest version of the idea.
-- **No em dashes** in prose, per the house rules in
-  `/Users/param/.claude/skills/lwp-shared/house-rules.md`.
-- **Pin what you can.** A workshop that worked last term and breaks this term because an upstream
-  package moved is the most common failure here.
+- Every model call goes through `llm.chat`. Use `schema=` for shape. Never send `temperature` or an assistant prefill.
+- Keep notebook outputs empty unless `make verify` wrote them.
+- Plain English at grade 6, short sentences, no em dashes. Explanations go in notebook prose, not code comments.
+- Add a package to `pyproject.toml` and run `uv lock`. Never use `%pip` in a notebook.
+- `env.example` lists every setting the code reads, with empty keys.

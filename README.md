@@ -78,6 +78,10 @@ flowchart LR
 
 `llm.py` is the only file that talks to a model. It reads `.env`, picks the model, sends the request and counts the cost.
 
+A real run from notebook 05. Asking for JSON in words breaks the code, and a schema fixes it.
+
+![A real run from notebook 05. Asking for JSON in words breaks the code, and a schema fixes it](docs/images/json-vs-schema.png)
+
 ## Lessons
 | # | Notebook | What you build |
 | --- | --- | --- |

@@ -1,0 +1,11 @@
+{
+  "name": "09-complex-prompts",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "anthropic/claude-haiku-5-5"
+  ],
+  "calls": 5,
+  "cost_usd": 0.002084,
+  "error": ""
+}

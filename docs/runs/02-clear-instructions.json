@@ -1,0 +1,11 @@
+{
+  "name": "02-clear-instructions",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "anthropic/claude-haiku-5-5"
+  ],
+  "calls": 6,
+  "cost_usd": 0.000303,
+  "error": ""
+}

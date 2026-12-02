@@ -1,0 +1,11 @@
+{
+  "name": "12-routing-and-orchestration",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "anthropic/claude-haiku-5-5"
+  ],
+  "calls": 10,
+  "cost_usd": 0.000952,
+  "error": ""
+}
